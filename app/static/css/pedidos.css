@@ -1,0 +1,93 @@
+.form-check-input:checked {
+    background-color: var(--navy);
+    border-color: var(--navy);
+}
+.form-check-label {
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding-left: 4px;
+}
+.pizza-option:hover {
+    border-color: var(--navy);
+    background-color: #f0f4ff;
+}
+.pizza-option input[type="radio"] { display: none; }
+.pizza-option.selected {
+    border-color: var(--navy);
+    background-color: #eef1fb;
+    font-weight: 600;
+}
+.pizza-option .price-badge {
+    background-color: var(--navy);
+    color: #fff;
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.ingredient-option {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.ingredient-option:hover { background-color: #f5f7ff; }
+.ingredient-option input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--navy); }
+.ingredient-option.checked {
+    border-color: var(--gold);
+    background-color: #fdf8ec;
+}
+
+.carrito-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #aaa;
+}
+.carrito-empty .emoji { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+
+.total-row td {
+    font-weight: 700;
+    font-size: 1rem;
+    background-color: #f0f2f5;
+}
+
+.fila-pizza.table-active {
+    background-color: #dce3f5 !important;
+    border-left: 3px solid var(--navy);
+}
+
+.btn-agregar {
+    background-color: #1a5c38;
+    color: #fff;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.btn-agregar:hover { background-color: #145230; color: #fff; }
+
+.btn-quitar {
+    background-color: #7a5c00;
+    color: #fff;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.btn-quitar:hover { background-color: #5e4600; color: #fff; }
+
+.btn-terminar {
+    background-color: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.btn-terminar:hover { background-color: var(--navy-light); color: #fff; }

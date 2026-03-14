@@ -1,0 +1,54 @@
+.search-card-dia .card-header { background-color: #1a3a6b; color: #fff; border-bottom: 2px solid var(--gold); }
+.search-card-mes .card-header { background-color: #1a5c38; color: #fff; border-bottom: 2px solid var(--gold); }
+
+.btn-buscar-dia {
+    background-color: #1a3a6b;
+    color: #fff;
+    border: none;
+    font-weight: 600;
+}
+.btn-buscar-dia:hover { background-color: #122b52; color: #fff; }
+
+.btn-buscar-mes {
+    background-color: #1a5c38;
+    color: #fff;
+    border: none;
+    font-weight: 600;
+}
+.btn-buscar-mes:hover { background-color: #14472b; color: #fff; }
+
+.resultado-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.btn-ver-detalle {
+    background-color: #2e3d6b;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 12px;
+    font-size: 0.8rem;
+}
+.btn-ver-detalle:hover { background-color: var(--navy); color: #fff; }
+
+.total-acumulado {
+    background-color: #1a2744;
+    color: #fff;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 10px;
+}
+.total-acumulado span { color: var(--gold); font-size: 1.2rem; }
+
+.detalle-info p {
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+.detalle-info strong { color: var(--navy); }

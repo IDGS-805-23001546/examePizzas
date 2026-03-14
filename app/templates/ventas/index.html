@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ventas.css') }}">
+{% endblock %}
+
+{% block content %}
+<h4 class="mb-1">Consulta de Ventas</h4>
+<p class="text-muted mb-4" style="font-size:0.9rem">Busca pedidos por día o mes para consultar tus ventas</p>
+
+<div class="row g-4">
+
+  <!-- Por día -->
+  <div class="col-md-6">
+    <div class="card search-card-dia">
+      <div class="card-header">📅 Buscar por Día</div>
+      <div class="card-body">
+        <form method="POST" novalidate>
+          {{ form_dia.hidden_tag() }}
+          <div class="input-group mb-3">
+            {{ form_dia.dia(class="form-control", placeholder="ej: lunes, martes...") }}
+            {{ form_dia.buscar_dia(class="btn btn-buscar-dia") }}
+          </div>
+        </form>
+
+        {% if resultados_dia is not none %}
+          <p class="resultado-label">Ventas del {{ dia_buscado }}</p>
+          {% if resultados_dia %}
+          <table class="table table-sm table-hover">
+            <thead>
+              <tr><th>Cliente</th><th>Fecha</th><th>Total</th><th></th></tr>
+            </thead>
+            <tbody>
+              {% for r in resultados_dia %}
+              <tr>
+                <td>{{ r.nombre }}</td>
+                <td>{{ r.fecha }}</td>
+                <td>${{ r.total }}</td>
+                <td>
+                  <a href="{{ url_for('ventas.detalle', id_pedido=r.id_pedido) }}"
+                     class="btn btn-ver-detalle">Ver</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <div class="total-acumulado">
+            Total acumulado: <span>${{ total_dia }}</span>
+          </div>
+          {% else %}
+          <p class="text-muted">Sin ventas ese día.</p>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Por mes -->
+  <div class="col-md-6">
+    <div class="card search-card-mes">
+      <div class="card-header">🗓️ Buscar por Mes</div>
+      <div class="card-body">
+        <form method="POST" novalidate>
+          {{ form_mes.hidden_tag() }}
+          <div class="input-group mb-3">
+            {{ form_mes.mes(class="form-control", placeholder="ej: enero, febrero...") }}
+            {{ form_mes.buscar_mes(class="btn btn-buscar-mes") }}
+          </div>
+        </form>
+
+        {% if resultados_mes is not none %}
+          <p class="resultado-label">Ventas de {{ mes_buscado }}</p>
+          {% if resultados_mes %}
+          <table class="table table-sm table-hover">
+            <thead>
+              <tr><th>Cliente</th><th>Fecha</th><th>Total</th><th></th></tr>
+            </thead>
+            <tbody>
+              {% for r in resultados_mes %}
+              <tr>
+                <td>{{ r.nombre }}</td>
+                <td>{{ r.fecha }}</td>
+                <td>${{ r.total }}</td>
+                <td>
+                  <a href="{{ url_for('ventas.detalle', id_pedido=r.id_pedido) }}"
+                     class="btn btn-ver-detalle">Ver</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <div class="total-acumulado">
+            Total acumulado: <span>${{ total_mes }}</span>
+          </div>
+          {% else %}
+          <p class="text-muted">Sin ventas ese mes.</p>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
